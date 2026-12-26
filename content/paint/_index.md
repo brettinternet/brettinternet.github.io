@@ -3,6 +3,7 @@ type: link
 title: Paint
 description: Painting retros and system designs
 publishDate: 2026-12-26
+url: /paint-card/
 href: /paint/
 build:
     render: never

@@ -1,7 +1,7 @@
 ---
 type: link
 title: Paint
-description: Painting retros and system designs
+description: Classic paint for system designs
 publishDate: 2026-12-26
 url: /paint-card/
 href: /paint/

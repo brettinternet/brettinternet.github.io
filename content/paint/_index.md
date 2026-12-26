@@ -1,7 +1,7 @@
 ---
 type: link
 title: Paint
-description: Classic paint for system designs
+description: Classic paint with some modern touches
 publishDate: 2026-12-26
 url: /paint-card/
 href: /paint/

@@ -7,9 +7,12 @@ href: /paint/
 build:
     render: never
 comments: false
+card_image: demo.gif
 hide_image: true
-# resources:
-#     - src: paint.png
-#       params:
-#           alt: MS paint clone with modern improvements
+resources:
+    - src: demo.gif
+      params:
+          alt:
+              Multiplayer Paint demo showing three people collaborating on a
+              diagram
 ---

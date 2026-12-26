@@ -34,7 +34,7 @@
 {{ $backgroundGradient := "from-slate-950 to-amber-950" }}
 {{ $gradientDirection := "bg-gradient-to-br" }}
 {{ if not (or $image $video) }}
-  {{ $gradientHash := hash.FNV32a .RelPermalink }}
+  {{ $gradientHash := hash.FNV32a (or .RelPermalink .Params.href .Title) }}
   {{ $backgroundGradient = index $backgroundGradients (mod $gradientHash (len $backgroundGradients)) }}
   {{ $gradientDirection = index $gradientDirections (mod (div $gradientHash (len $backgroundGradients)) (len $gradientDirections)) }}
 {{ end }}

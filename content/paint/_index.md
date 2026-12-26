@@ -4,7 +4,8 @@ title: Paint
 description: Painting retros and system designs
 publishDate: 2026-12-26
 href: /paint/
-redirect_url: /paint/
+build:
+    render: never
 comments: false
 hide_image: true
 # resources:

@@ -18,6 +18,9 @@ Hi, let's be candid about what would make us a good fit.
   [current employer](https://www.linkedin.com/in/brettinternet/). I've been
   dedicated to solving real-time patch management in an interesting way and
   scaling our real-time connections to a million devices.
+- I direct substantial amounts of AI labor and pioneer the engineering AI SDLC
+  with my current employer. Peek at my
+  [dotfiles](https://github.com/brettinternet/dotfiles) to see what tools I use.
 - I have an armory of proven techniques to collaborate really well remotely and
   [experience](/resume) mentoring, teaching, and uplifting others. I'm
   corrigible and I enjoy being on teams with people of different backgrounds,

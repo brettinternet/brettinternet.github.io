@@ -23,6 +23,10 @@
       {{ partial "footer.html" . }}
     {{ end }}
     {{ partial "scripts.html" . }}
+  {{ else }}
+    <main id="main" class="p-8 font-mono text-sm">
+      <p>Redirecting to <a href="{{ .Params.redirect_url | absURL }}" class="underline">{{ .Params.redirect_url | absURL }}</a>.</p>
+    </main>
   {{ end }}
 </body>
 </html>

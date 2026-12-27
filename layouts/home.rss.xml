@@ -1,4 +1,10 @@
-{{- $pages := where .Pages "Type" "eq" "post" -}}
+{{- $pages := slice -}}
+{{- range where .Pages "Type" "in" site.Params.postTypes -}}
+  {{- if not .PublishDate.IsZero -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $pages = sort $pages "PublishDate" "desc" -}}
 {{- $limit := .Site.Config.Services.RSS.Limit -}}
 {{- if ge $limit 1 -}}
 {{- $pages = $pages | first $limit -}}
@@ -19,12 +25,13 @@
     {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
     {{- end -}}
     {{ range $pages }}
+    {{- $url := cond (eq .Type "link") (.Params.href | absURL) .Permalink }}
     <item>
       <title>{{ .Title }}</title>
-      <link>{{ .Permalink }}</link>
-      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <link>{{ $url }}</link>
+      <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
       {{ with .Site.Params.Author.email }}<author>{{.}}{{ with $.Site.Params.Author.name }} ({{.}}){{end}}</author>{{end}}
-      <guid>{{ .Permalink }}</guid>
+      <guid>{{ $url }}</guid>
       <description>{{ .Description | default (.Summary | html) }}</description>
     </item>
     {{ end }}

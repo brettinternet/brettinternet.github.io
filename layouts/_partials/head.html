@@ -128,9 +128,15 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/favicon.png">
 
-<!-- Feeds -->
-{{ if .IsHome }}
-{{ range .AlternativeOutputFormats -}}
-  {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
+<!-- Feeds & agent discovery -->
+{{ if not (or $isRedirect (eq .Kind "404")) }}
+{{ range .Site.Home.AlternativeOutputFormats -}}
+  {{ $feedTitle := cond (eq (lower .Name) "llms") "llms.txt" $.Site.Title -}}
+  {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $feedTitle | safeHTML }}
+{{ end -}}
+{{ if not .IsHome }}
+{{ with .OutputFormats.Get "Markdown" -}}
+  {{ printf `<link rel="%s" type="%s" href="%s" title="%s (Markdown)" />` .Rel .MediaType.Type .Permalink $.Title | safeHTML }}
+{{ end -}}
 {{ end -}}
 {{ end -}}

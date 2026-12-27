@@ -1,4 +1,10 @@
-{{- $pages := where .Pages "Type" "eq" "post" -}}
+{{- $pages := slice -}}
+{{- range where .Pages "Type" "in" site.Params.postTypes -}}
+  {{- if not .PublishDate.IsZero -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $pages = sort $pages "PublishDate" "desc" -}}
 {{- $limit := .Site.Config.Services.RSS.Limit -}}
 {{- if ge $limit 1 -}}
 {{- $pages = $pages | first $limit -}}
@@ -15,18 +21,26 @@
   },{{ end }}
   "items":
   [{{ range $index, $item := $pages }}
+    {{- $isLink := eq $item.Type "link" -}}
+    {{- $url := cond $isLink ($item.Params.href | absURL) $item.Permalink -}}
+    {{- $summary := $item.Params.description | default ($item.Summary | plainify) | chomp -}}
+    {{- $contentText := ($item.Plain | chomp) | default $summary -}}
+    {{- $modified := cond $item.Lastmod.IsZero $item.PublishDate $item.Lastmod }}
     {
-      "id"            : {{ $uuid := sha1 (.Permalink  | absURL)}}"{{substr $uuid 0 8}}-{{substr $uuid 8 4}}-5{{substr $uuid 13 3}}-{{substr $uuid 16 1}}9{{substr $uuid 17 2}}-{{substr $uuid 21 12}}",
-      "url"           : {{ $item.Permalink | jsonify  }},
+      "id"            : {{ $uuid := sha1 $url }}"{{substr $uuid 0 8}}-{{substr $uuid 8 4}}-5{{substr $uuid 13 3}}-{{substr $uuid 16 1}}9{{substr $uuid 17 2}}-{{substr $uuid 21 12}}",
+      "url"           : {{ $url | jsonify }},
+      {{- if $isLink }}
+      "external_url"  : {{ $url | jsonify }},
+      {{- end }}
       "title"         : {{ $item.Title   | plainify | chomp | jsonify }},
-      "summary"       : {{ $item.Summary | plainify | chomp | jsonify }},
-      "content_text"  : {{ $item.Plain              | chomp | jsonify }},
+      "summary"       : {{ $summary | jsonify }},
+      "content_text"  : {{ $contentText | jsonify }},
 {{/* Fitting a GIF re-encodes every frame through Go's palette quantizer and
      balloons the file (3MB -> 10MB), so link animated GIFs as-is. */}}
 {{ range first 1 (.Resources.ByType "image") }}{{ $image := . }}{{ if ne (path.Ext .RelPermalink) ".gif" }}{{ $image = .Fit "480x360" }}{{ end }}      "banner_image"  : "{{ $image.Permalink }}",{{ end }}
       {{ with .Params.tags }}"tags"          : [{{ range $index, $director := . }}{{ if gt $index 0 }},{{ end }}"{{ . }}"{{ end }}],{{ end }}
-      "date_published": {{ $item.PublishDate.Format "2006-01-02T15:04:05Z07:00" | jsonify  }},
-      "date_modified" : {{ $item.Lastmod.Format "2006-01-02T15:04:05Z07:00" | jsonify  }}
+      "date_published": {{ $item.PublishDate.Format "2006-01-02T15:04:05Z07:00" | jsonify }},
+      "date_modified" : {{ $modified.Format "2006-01-02T15:04:05Z07:00" | jsonify }}
     }{{ if lt (add $index 1) (len $pages) }},{{ end }}{{ end }}
   ]
 }

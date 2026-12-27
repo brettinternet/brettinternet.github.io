@@ -1,0 +1,75 @@
+# {{ .Site.Title }}
+
+> {{ .Site.Params.llms.summary | default .Site.Params.description }}
+
+Each post and page on this site also publishes a plain Markdown version at `<url>index.md`.
+{{- with .Site.Params.llms.notes }}
+
+## Notes for Agents
+{{ range . }}
+{{- if reflect.IsMap . }}
+{{- if .url }}
+- [{{ .title | default .url }}]({{ .url | absURL }}){{ with .note }}: {{ . }}{{ end }}
+{{- else if .note }}
+- {{ .note }}
+{{- end }}
+{{- else }}
+- {{ . }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- $posts := slice }}
+{{- $links := slice }}
+{{- $pages := slice }}
+{{- range .Pages }}
+  {{- if eq .Type "link" }}
+    {{- $links = $links | append . }}
+  {{- else if and (eq .Type "post") (not .PublishDate.IsZero) }}
+    {{- $posts = $posts | append . }}
+  {{- else if not .Params.redirect_url }}
+    {{- $pages = $pages | append . }}
+  {{- end }}
+{{- end }}
+{{- with $posts }}
+
+## Posts
+{{ range sort . "PublishDate" "desc" }}
+{{- $url := .Permalink }}
+{{- with .OutputFormats.Get "Markdown" }}{{ $url = .Permalink }}{{ end }}
+{{- $desc := .Params.description | plainify | chomp }}
+- [{{ .Title }}]({{ $url }}) ({{ .PublishDate.Format "2006-01-02" }}){{ with $desc }}: {{ . }}{{ end }}{{ with .Params.llm_note }} Note: {{ . }}{{ end }}
+{{- end }}
+{{- end }}
+{{- with $links }}
+
+## Projects & Links
+{{ range sort . "PublishDate" "desc" }}
+{{- $url := .Params.href | absURL }}
+{{- $desc := .Params.description | plainify | chomp }}
+- [{{ .Title }}]({{ $url }}){{ with $desc }}: {{ . }}{{ end }}{{ with .Params.llm_note }} Note: {{ . }}{{ end }}
+{{- end }}
+{{- end }}
+{{- with $pages }}
+
+## Pages
+{{ range sort . "Title" "asc" }}
+{{- $url := .Permalink }}
+{{- with .OutputFormats.Get "Markdown" }}{{ $url = .Permalink }}{{ end }}
+{{- $desc := .Params.description | plainify | chomp }}
+- [{{ .Title }}]({{ $url }}){{ with $desc }}: {{ . }}{{ end }}{{ with .Params.llm_note }} Note: {{ . }}{{ end }}
+{{- end }}
+{{- end }}
+
+## Optional
+{{ with .OutputFormats.Get "JSON" }}
+- [JSON Feed]({{ .Permalink }}): Structured feed of posts and linked projects
+{{- end }}
+{{- with .OutputFormats.Get "RSS" }}
+- [RSS Feed]({{ .Permalink }}): RSS 2.0 feed of posts and linked projects
+{{- end }}
+{{- with .OutputFormats.Get "Atom" }}
+- [Atom Feed]({{ .Permalink }}): Atom feed of posts and linked projects
+{{- end }}
+- [Sitemap]({{ "sitemap.xml" | absURL }}): Full XML sitemap of indexable HTML pages
+- [GitHub](https://github.com/brettinternet): Source code and open-source projects
+- [Resume]({{ "resume.pdf" | absURL }}): PDF resume

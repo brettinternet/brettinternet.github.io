@@ -27,6 +27,25 @@ params:
   postTypes:
     - post
     - link
+  # Agent discovery settings for /llms.txt.
+  # Add top-level directives in `notes` below, or per-page notes via `llm_note`
+  # in any content file's frontmatter.
+  llms:
+    summary: >-
+      Personal site of Brett Gardiner — software engineer building macOS
+      utilities, terminal tools for people and coding agents, and self-hosted
+      infrastructure.
+    notes:
+      - title: About Brett
+        url: /about/
+        note: >-
+          Start here for an overview of Brett, his background, recent work, and
+          contact info.
+      - title: Paint
+        url: /paint/
+        note: >-
+          Live multiplayer canvas and collaboration tool for drawing and
+          diagramming together in the browser.
 
 cascade:
   - comments: false
@@ -42,6 +61,12 @@ mediaTypes:
   application/json:
     suffixes:
       - json
+  text/markdown:
+    suffixes:
+      - md
+  text/plain:
+    suffixes:
+      - txt
 
 outputFormats:
   Atom:
@@ -65,9 +90,27 @@ outputFormats:
     isHTML: false
     noUgly: true
     permalinkable: false
+  LLMs:
+    mediaType: text/plain
+    baseName: llms
+    isPlainText: true
+    rel: alternate
+    isHTML: false
+    noUgly: true
+    permalinkable: false
+  Markdown:
+    mediaType: text/markdown
+    baseName: index
+    isPlainText: true
+    rel: alternate
+    isHTML: false
+    noUgly: true
+    permalinkable: false
 
 outputs:
-  home: [HTML, RSS, Atom, JSON]
+  home: [HTML, RSS, Atom, JSON, LLMs]
+  section: [HTML, Markdown]
+  page: [HTML, Markdown]
 
 sitemap:
   changefreq: monthly

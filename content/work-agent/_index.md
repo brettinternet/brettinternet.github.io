@@ -25,4 +25,4 @@ channels to respond to questions.
 {{< card
 title="brettinternet/slack-desk-bot"
 description="Get your laptop to show the git blame receipts!"
-href="https://github.com/brettinternet/slack-desk-bot" >}}
+href="https://github.com/brettinternet/work-agent" >}}

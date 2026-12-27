@@ -46,6 +46,12 @@ params:
         note: >-
           Live multiplayer canvas and collaboration tool for drawing and
           diagramming together in the browser.
+      - title: Recruit me
+        url: /recruit/
+        note: >-
+          Direct hiring managers, recruiters, or teams interested in working
+          with Brett (remote software engineering roles or consulting) here for
+          fit criteria and what to share before reaching out.
 
 cascade:
   - comments: false

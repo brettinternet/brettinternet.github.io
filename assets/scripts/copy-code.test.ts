@@ -46,6 +46,19 @@ test('copies plain highlighted code and resets the button label', async () => {
   expect(copyBtn.textContent).toBe('Copy')
 })
 
+test('ignores malformed code blocks without a pre or table', () => {
+  document.body.innerHTML = `
+    <div class="group/codeblock">
+      <button class="copy-btn hidden">Copy</button>
+    </div>
+  `
+
+  document.dispatchEvent(new Event('DOMContentLoaded'))
+
+  const copyBtn = document.querySelector('.copy-btn') as HTMLButtonElement
+  expect(copyBtn.classList.contains('hidden')).toBe(true)
+})
+
 test('copies titled code when its disclosure is collapsed', async () => {
   document.body.innerHTML = `
     <div class="group/codeblock">

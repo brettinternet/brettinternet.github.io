@@ -84,9 +84,9 @@ export function setup() {
     const codeBlocks = document.querySelectorAll('.group\\/codeblock')
 
     codeBlocks.forEach((blockGroup) => {
-      const pre = blockGroup.querySelector('pre') as HTMLPreElement
+      const pre = blockGroup.querySelector('pre') as HTMLPreElement | null
       const copyBtn = blockGroup.querySelector('.copy-btn') as HTMLButtonElement
-      if (!copyBtn) return
+      if (!copyBtn || !pre) return
 
       copyBtn.classList.remove('hidden')
 

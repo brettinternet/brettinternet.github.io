@@ -1,6 +1,6 @@
 ---
 type: post
-title: Slack Desk Bot
+title: Work Agent
 publishDate: 2026-09-12
 description: Let your coworkers talk to your laptop 🤷‍♂️
 hide_date: true
